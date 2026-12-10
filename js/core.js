@@ -23,8 +23,9 @@ function colorLine(t) {
   let ci = -1, inS = false;
   for (let i = 0; i < t.length - 1; i++) { const c = t[i]; if (c === '"' && t[i - 1] !== '\\') inS = !inS; if (!inS && c === '/' && t[i + 1] === '/') { ci = i; break; } }
   const code = ci >= 0 ? t.slice(0, ci) : t, com = ci >= 0 ? t.slice(ci) : '';
-  let h = esc(code)
-    .replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;|&#39;\\?.&#39;)/g, '\u0001$1\u0002')
+  // 單引號用 &apos;（裡面沒有數字），才不會被下面「替數字上色」的規則拆壞
+  let h = esc(code).replace(/&#39;/g, '&apos;')
+    .replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;|&apos;\\?.&apos;)/g, '\u0001$1\u0002')
     .replace(/\b(\d+)\b/g, '\u0003$1\u0004')
     .replace(KW, '<span class="k">$1</span>')
     .replace(TY, '<span class="t">$1</span>')
