@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++ 資料結構教室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap tb-in">
+    <a class="brand" href="#home"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>C++ 資料結構教室</a>
+    <nav class="nav" aria-label="單元"></nav>
+  </div>
+</div>
+<main id="view"></main>
+<footer class="foot"><div class="wrap">網頁裡的評測使用教學用的 C++ 直譯器。程式碼和進度只存在你這台電腦的瀏覽器裡。</div></footer>
+
+<!-- 核心：直譯器、登記處、共用元件 -->
+<script src="js/cpp.js"></script>
+<script src="js/registry.js"></script>
+<script src="js/core.js"></script>
+<script src="js/viz.js"></script>
+<script src="js/judge.js"></script>
+<!-- 單元：之後新增單元，只要在這裡多加一個 units/xxx.js 和 problems/xxx.js -->
+<script src="js/units/stack.js"></script>
+<script src="js/units/queue.js"></script>
+<script src="js/units/rails.js"></script>
+<script src="js/units/recursion.js"></script>
+<script src="js/problems/stack.js"></script>
+<script src="js/problems/queue.js"></script>
+<script src="js/problems/rails.js"></script>
+<script src="js/problems/recursion.js"></script>
+<!-- 首頁與啟動（一定要放最後） -->
+<script src="js/home.js"></script>
+</body>
+</html>
